@@ -13,6 +13,9 @@
 #'
 
 convertFRA2020 <- function(x, subtype) {
+  if (subtype == "forest_area_reported") {
+    return(toolCountryFill(x, fill = 0))
+  }
   if (subtype %in% c("forest_area", "deforestation", "growing_stock", "management", "disturbance", "forest_fire")) {
     x <- toolCountryFill(x, fill = 0)
 

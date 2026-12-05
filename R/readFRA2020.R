@@ -3,9 +3,10 @@
 #' Read-in an FRA (forest resource assessment) dataset from 2020.
 #'
 #' @param subtype data subtype. Available subtypes: forest_area, deforestation, growing_stock, biomass_stock,
-#' carbon_stock, management, disturbance, forest_fire
+#' carbon_stock, management, disturbance, forest_fire,
+#' forest_area_reported (1 where a forest area variable is reported, 0 where it is blank)
 #' @return Magpie object of the FRA 2020 data
-#' @author Abhijeet Mishra
+#' @author Abhijeet Mishra, Florian Humpenoeder
 #' @seealso [readSource()]
 #' @examples
 #' \dontrun{
@@ -23,7 +24,7 @@ readFRA2020 <- function(subtype) { # nolint
   id <- c("iso3", "year")
 
   subtypeList <- c("forest_area", "deforestation", "growing_stock", "biomass_stock", "carbon_stock", "management",
-                   "disturbance", "forest_fire")
+                   "disturbance", "forest_fire", "forest_area_reported")
   if (!(subtype %in% subtypeList)) {
     stop("Invalid or unsupported subtype ", subtype, ". Accepted subtypes are ",
          paste(subtypeList, collapse = ", "), ". Choose one of the accepted subtype.")
@@ -77,6 +78,15 @@ readFRA2020 <- function(subtype) { # nolint
            data <- fraData[, allVariables %in% c(id, variables)]
            colnames(data) <- gsub(pattern = identifiers, replacement = "", x = colnames(data))
            out <- cleanData(as.magpie(data, spatial = "iso3"))
+         },
+         forest_area_reported = {
+           # 1 where a variable has a value for the year (0 included), 0 where it is blank
+           identifiers <- c("1a_|1b_|1c_|1d_|1e_|1f_")
+           variables <- grep(pattern = identifiers, x = allVariables, value = TRUE)
+           data <- fraData[, allVariables %in% c(id, variables)]
+           colnames(data) <- gsub(pattern = identifiers, replacement = "", x = colnames(data))
+           out <- as.magpie(data, spatial = "iso3")
+           out[] <- as.numeric(!is.na(out))
          },
          growing_stock = {
            # Unit is m3/ha or Mm3

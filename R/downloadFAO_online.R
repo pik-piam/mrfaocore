@@ -56,6 +56,7 @@ downloadFAO_online <- function(subtype) { # nolint: object_name_linter.
     FertilizerProducts      = "Inputs_FertilizersProduct_E_All_Data_(Normalized).zip",
     FoodSecurity            = "Food_Security_Data_E_All_Data_(Normalized).zip",
     ForestProdTrade         = "Forestry_E_All_Data_(Normalized).zip",
+    ForestProdTrade2026     = "Forestry_E_All_Data_(Normalized).zip",
     ForestProdTradeBilat    = "Forestry_Trade_Flows_E_All_Data_(Normalized).zip",
     Land                    = "Inputs_LandUse_E_All_Data_(Normalized).zip",
     LiveHead                = "Production_Livestock_E_All_Data_(Normalized).zip",
@@ -86,9 +87,13 @@ downloadFAO_online <- function(subtype) { # nolint: object_name_linter.
   updateDate <- paste0(substring(faoMeta$DateUpdate, 3, 4), substring(faoMeta$DateUpdate, 6, 7),
                        substring(faoMeta$DateUpdate, 9, 10))
   destfile <- sub("\\.zip$", paste0("_", updateDate, ".zip"), file)
+  if (subtype == "ForestProdTrade2026" && updateDate != "260401") {
+    stop("FAOSTAT now serves the forestry release of ", faoMeta$DateUpdate, ", not the one of 2026-04-01 that ",
+         "ForestProdTrade2026 reads; use the staged copy in the sources folder or add a subtype for the new release.")
+  }
 
   download.file(faoMeta$FileLocation, destfile = destfile, mode = "wb")
- 
+
   # Compose meta data
   return(list(url           = faoMeta$FileLocation,
               doi           = "not available",

@@ -8,13 +8,14 @@ readFRA2025(subtype)
 }
 \arguments{
 \item{subtype}{data subtype. Available subtypes: forest_area, deforestation, growing_stock, biomass_stock,
-carbon_stock, management, disturbance, forest_fire, expansion, afforestation, net_change}
+carbon_stock, management, disturbance, forest_fire, expansion, afforestation, net_change,
+forest_area_reported (1 where a forest area variable is reported, 0 where it is blank)}
 }
 \value{
 Magpie object of the FRA 2025 data
 }
 \description{
-Read-in an FRA (forest resource assessment) dataset from 2025. 
+Read-in an FRA (forest resource assessment) dataset from 2025.
 Three subtypes are added compared to FRA2020: expansion, afforestation, net_change.
 Three files are required for running: FRA_Years_2025.csv, Annual_2025.csv and Intervals_2025.csv.
 }
@@ -28,5 +29,5 @@ a <- readSource("FRA2025", "growing_stock")
 [readSource()]
 }
 \author{
-Simin Yu
+Simin Yu, Florian Humpenoeder
 }

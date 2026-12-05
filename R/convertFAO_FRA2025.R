@@ -13,9 +13,12 @@
 #' @importFrom madrat toolCountryFill
 #' @export
 convertFRA2025 <- function(x, subtype) {
-  subtypeList <- c("forest_area", "deforestation", "growing_stock", "biomass_stock","carbon_stock", "management", 
+  if (subtype == "forest_area_reported") {
+    return(toolCountryFill(x, fill = 0))
+  }
+  subtypeList <- c("forest_area", "deforestation", "growing_stock", "biomass_stock", "carbon_stock", "management",
                    "disturbance", "forest_fire", "expansion", "afforestation", "net_change")
-  
+
   if (subtype %in% subtypeList) {
     x <- toolCountryFill(x, fill = 0)
     if (any(getNames(x) %in% grep(pattern = "gs_ha", x = getNames(x), value = TRUE))) {
@@ -23,7 +26,7 @@ convertFRA2025 <- function(x, subtype) {
       out <- x
     } else {
       # Conversion from thousand to million units
-      out <- x / 1000 
+      out <- x / 1000
     }
     return(out)
   } else if (subtype %in% c("biomass_stock", "carbon_stock")) {

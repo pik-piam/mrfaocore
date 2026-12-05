@@ -30,7 +30,7 @@ convertFAO_online <- function(x, subtype) { # nolint: cyclocomp_linter, object_n
 
   ## datasets that have only absolute values
   absolute <- c("CBCrop", "CBLive", "CB2010", "CropProc", "Fertilizer", "LiveHead",
-                "LiveProc", "Pop", "ValueOfProd", "ForestProdTrade", "Fbs", "FbsHistoric",
+                "LiveProc", "Pop", "ValueOfProd", "ForestProdTrade", "ForestProdTrade2026", "Fbs", "FbsHistoric",
                 "FertilizerProducts", "FertilizerNutrients", "Trade", "TradeMatrix")
 
   ## datasets that contain relative values that can be deleted because they can
