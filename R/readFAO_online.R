@@ -8,6 +8,7 @@
 #'
 #' @param subtype Type of FAO data that should be read. Available types are:
 #' \itemize{
+#' \item `Bioenergy`: Bioenergy production and consumption ("Environment_Bioenergy_E_All_Data_(Normalized).zip")
 #' \item `CBCrop`: Commodity Balance Crop (CommodityBalances_Crops_E_All_Data.zip)
 #' \item `CBLive`: Commoditiy Balance Livestock (CommodityBalances_LivestockFish_E_All_Data.zip)
 #' \item `Crop`: Production Crops ("Production_Crops_E_All_Data.zip")
@@ -54,6 +55,7 @@ readFAO_online <- function(subtype) { # nolint
   # ---- Define subtypes and corresponding files ----
 
   files <- list(
+    Bioenergy               = c("Environment_Bioenergy_E_All_Data_(Normalized)_260611.zip"),
     CapitalStock            = c("Investment_CapitalStock_E_All_Data_(Normalized).zip"),
     CBCrop                  = c("CommodityBalances_Crops_E_All_Data.zip"),
     CBLive                  = c("CommodityBalances_LivestockFish_E_All_Data.zip"),

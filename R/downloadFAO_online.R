@@ -21,6 +21,7 @@ downloadFAO_online <- function(subtype) { # nolint: object_name_linter.
   #    http://fenixservices.fao.org/faostat/static/releasecalendar/Default.aspx
 
   files <- c(
+    Bioenergy               = "Environment_Bioenergy_E_All_Data_(Normalized).zip",
     CapitalStock            = "Investment_CapitalStock_E_All_Data_(Normalized).zip",
     CBCrop                  = "CommodityBalances_Crops_E_All_Data_(Normalized).zip",
     CBLive                  = "CommodityBalances_LivestockFish_E_All_Data_(Normalized).zip",
