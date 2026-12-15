@@ -1,0 +1,12 @@
+ItemCode,FAOItem,item,group
+6525,Fuelwood,fuelwood,solid
+6524,Charcoal,charcoal,solid
+6519,Animal waste,animal_waste,solid
+170,Bagasse,bagasse,solid
+6531,Black liquor,black_liquor,solid
+6532,Other vegetal material and residues,other_vegetal,solid
+6521,Biodiesel,biodiesel,liquid
+6520,Biogasoline,biogasoline,liquid
+6523,Bio jet kerosene,bio_jet_kerosene,liquid
+6526,Other liquid biofuels,other_liquid,liquid
+6522,Biogases,biogases,gaseous

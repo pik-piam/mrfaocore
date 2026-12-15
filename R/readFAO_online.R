@@ -8,6 +8,7 @@
 #'
 #' @param subtype Type of FAO data that should be read. Available types are:
 #' \itemize{
+#' \item `Bioenergy`: Bioenergy production and consumption ("Environment_Bioenergy_E_All_Data_(Normalized).zip")
 #' \item `CBCrop`: Commodity Balance Crop (CommodityBalances_Crops_E_All_Data.zip)
 #' \item `CBLive`: Commoditiy Balance Livestock (CommodityBalances_LivestockFish_E_All_Data.zip)
 #' \item `Crop`: Production Crops ("Production_Crops_E_All_Data.zip")
@@ -54,6 +55,7 @@ readFAO_online <- function(subtype) { # nolint
   # ---- Define subtypes and corresponding files ----
 
   files <- list(
+    Bioenergy               = c("Environment_Bioenergy_E_All_Data_(Normalized)_260611.zip"),
     CapitalStock            = c("Investment_CapitalStock_E_All_Data_(Normalized).zip"),
     CBCrop                  = c("CommodityBalances_Crops_E_All_Data.zip"),
     CBLive                  = c("CommodityBalances_LivestockFish_E_All_Data.zip"),
@@ -245,7 +247,9 @@ readFAO_online <- function(subtype) { # nolint
                      "Least Developed Countries (LDCs)",
                      "Low Income Food Deficit Countries (LIFDCs)",
                      "Net Food Importing Developing Countries (NFIDCs)",
-                     "Small Island Developing States (SIDS)")
+                     "Small Island Developing States (SIDS)",
+                     # historical country without ISO code, only in Bioenergy (1990)
+                     "Yemen Dem")
 
   fao$ISO <- toolCountry2isocode(fao$Country, mapping = faoIsoFaoCode, ignoreCountries = ignoreRegions) # nolint
   # remove country aggregates (CountryCode >= 5000, formerly had '(Total)' in their name)
