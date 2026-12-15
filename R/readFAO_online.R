@@ -247,7 +247,9 @@ readFAO_online <- function(subtype) { # nolint
                      "Least Developed Countries (LDCs)",
                      "Low Income Food Deficit Countries (LIFDCs)",
                      "Net Food Importing Developing Countries (NFIDCs)",
-                     "Small Island Developing States (SIDS)")
+                     "Small Island Developing States (SIDS)",
+                     # historical country without ISO code, only in Bioenergy (1990)
+                     "Yemen Dem")
 
   fao$ISO <- toolCountry2isocode(fao$Country, mapping = faoIsoFaoCode, ignoreCountries = ignoreRegions) # nolint
   # remove country aggregates (CountryCode >= 5000, formerly had '(Total)' in their name)
