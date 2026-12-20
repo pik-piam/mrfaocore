@@ -1,7 +1,7 @@
 #' Convert FRA2025 data
 #'
 #' @param x MAgPIE object containing original values
-#' @param subtype The FAO FRA 2025 subtype.
+#' @param subtype The FAO FRA 2025 subtype, see \code{\link{readFRA2025}}.
 #' @return Data as MAgPIE object with common country list
 #' @author Simin Yu
 #' @seealso [readSource()]
@@ -13,9 +13,13 @@
 #' @importFrom madrat toolCountryFill
 #' @export
 convertFRA2025 <- function(x, subtype) {
-  subtypeList <- c("forest_area", "deforestation", "growing_stock", "biomass_stock","carbon_stock", "management", 
+  reportedSubtypes <- c("forest_area_reported", "growing_stock_reported")
+  if (subtype %in% reportedSubtypes) {
+    return(toolCountryFill(x, fill = 0))
+  }
+  subtypeList <- c("forest_area", "deforestation", "growing_stock", "management",
                    "disturbance", "forest_fire", "expansion", "afforestation", "net_change")
-  
+
   if (subtype %in% subtypeList) {
     x <- toolCountryFill(x, fill = 0)
     if (any(getNames(x) %in% grep(pattern = "gs_ha", x = getNames(x), value = TRUE))) {
@@ -23,7 +27,7 @@ convertFRA2025 <- function(x, subtype) {
       out <- x
     } else {
       # Conversion from thousand to million units
-      out <- x / 1000 
+      out <- x / 1000
     }
     return(out)
   } else if (subtype %in% c("biomass_stock", "carbon_stock")) {
@@ -32,6 +36,7 @@ convertFRA2025 <- function(x, subtype) {
     return(out)
   } else {
     stop("Invalid or unsupported subtype ", subtype, ". Accepted subtypes are ",
-         paste(subtypeList, collapse = ", "), ". Choose one of the accepted subtype.")
+         paste(c(subtypeList, "biomass_stock", "carbon_stock", reportedSubtypes), collapse = ", "),
+         ". Choose one of the accepted subtype.")
   }
 }

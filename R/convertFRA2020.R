@@ -1,7 +1,7 @@
 #' Convert FRA 2020 data
 #'
 #' @param x MAgPIE object containing original values
-#' @param subtype The FAO FRA 2020 subtype.
+#' @param subtype The FAO FRA 2020 subtype, see \code{\link{readFRA2020}}.
 #' @return Data as MAgPIE object with common country list
 #' @author Abhijeet Mishra
 #' @seealso [readSource()],
@@ -13,7 +13,11 @@
 #'
 
 convertFRA2020 <- function(x, subtype) {
-  if (subtype %in% c("forest_area", "deforestation", "growing_stock", "management", "disturbance", "forest_fire")) {
+  if (subtype == "forest_area_reported") {
+    return(toolCountryFill(x, fill = 0))
+  }
+  subtypeList <- c("forest_area", "deforestation", "growing_stock", "management", "disturbance", "forest_fire")
+  if (subtype %in% subtypeList) {
     x <- toolCountryFill(x, fill = 0)
 
     if (any(getNames(x) %in% grep(pattern = "gs_ha", x = getNames(x), value = TRUE))) {
@@ -28,6 +32,8 @@ convertFRA2020 <- function(x, subtype) {
     out <- x
     return(out)
   } else {
-    stop("Invalid subtype ", subtype)
+    stop("Invalid or unsupported subtype ", subtype, ". Accepted subtypes are ",
+         paste(c(subtypeList, "biomass_stock", "carbon_stock", "forest_area_reported"), collapse = ", "),
+         ". Choose one of the accepted subtype.")
   }
 }

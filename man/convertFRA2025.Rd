@@ -9,7 +9,7 @@ convertFRA2025(x, subtype)
 \arguments{
 \item{x}{MAgPIE object containing original values}
 
-\item{subtype}{The FAO FRA 2025 subtype.}
+\item{subtype}{The FAO FRA 2025 subtype, see \code{\link{readFRA2025}}.}
 }
 \value{
 Data as MAgPIE object with common country list

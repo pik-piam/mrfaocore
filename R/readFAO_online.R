@@ -30,6 +30,9 @@
 #' \item `LiveProc`: Production Livestock Processed ("Production_LivestockProcessed_E_All_Data.zip")
 #' \item `Pop`: Population ("Population_E_All_Data.zip")
 #' \item `ForestProdTrade`: Forestry Production and Trade ("Forestry_E_All_Data_(Normalized).zip")
+#' \item `ForestProdTrade2026`: Forestry Production and Trade, release of 2026-04-01
+#'   ("Forestry_E_All_Data_(Normalized)_260401.zip"; the download names the file after the current FAOSTAT
+#'   release, so a later release needs a new subtype)
 #' \item `PricesProducerAnnual`: Producer Prices - Annual ("Prices_E_All_Data.zip")
 #' \item `PricesProducerAnnualLCU`: Producer Prices - Annual in LCU ("Prices_E_All_Data.zip")
 #' \item `ValueOfProd`: Value of Agricultural Production ("Value_of_Production_E_All_Data.zip")
@@ -89,6 +92,7 @@ readFAO_online <- function(subtype) { # nolint
     Fodder                  = c("Fodder.csv"),
     FoodSecurity            = c("Food_Security_Data_E_All_Data.zip"),
     ForestProdTrade         = c("Forestry_E_All_Data_(Normalized).zip"),
+    ForestProdTrade2026     = c("Forestry_E_All_Data_(Normalized)_260401.zip"),
     # old source file: Resources_Land_E_All_Data.zip
     Land                    = c("Resources_Land_E_All_Data.zip",
                                 "Inputs_LandUse_E_All_Data_(Normalized)_140825downloaded.zip"),

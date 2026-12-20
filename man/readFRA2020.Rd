@@ -8,7 +8,8 @@ readFRA2020(subtype)
 }
 \arguments{
 \item{subtype}{data subtype. Available subtypes: forest_area, deforestation, growing_stock, biomass_stock,
-carbon_stock, management, disturbance, forest_fire}
+carbon_stock, management, disturbance, forest_fire,
+forest_area_reported (1 where a forest area variable is reported, 0 where it is blank)}
 }
 \value{
 Magpie object of the FRA 2020 data
@@ -26,5 +27,5 @@ a <- readSource("FRA2020", "growing_stock")
 [readSource()]
 }
 \author{
-Abhijeet Mishra
+Abhijeet Mishra, Florian Humpenoeder
 }
